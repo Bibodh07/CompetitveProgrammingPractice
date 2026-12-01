@@ -9,46 +9,40 @@ class Node{
 
 };
 
+class LinkedList {
+private:
+    Node* head_ptr;
 
-class LinkedList
-{
+public:
+    LinkedList() : head_ptr(nullptr) {}
 
+    void add(int data) {
 
-    Node *head_ptr;
-   
-    LinkedList()
-        {
-        Node *head_ptr;
+        Node* curr = new Node;
+        curr->data = data;
+        curr->next = nullptr;
+
+        if (head_ptr == nullptr) {
+            head_ptr = curr;
+            return;
         }
 
+        Node* traverse = head_ptr;
 
-    void add(int data)
-    {
-
-        Node curr;
-
-        if((head_ptr->next) == NULL)
-        {
-            curr.data = data;
-            curr.next = NULL;
-            head_ptr = &curr;
-            return; 
-        }
-
-        Node *traverse = head_ptr;
-        while(traverse->next != NULL)
-        {
+        while (traverse->next != nullptr) {
             traverse = traverse->next;
         }
 
-        curr.data = data;
-        curr.next = NULL;
-        traverse->next = &curr;
-
-        
-
-
-
+        traverse->next = curr;
     }
 
+    ~LinkedList() {
+    Node* curr = head_ptr;
+
+    while (curr != nullptr) {
+        Node* next = curr->next;
+        delete curr;
+        curr = next;
+    }
+}
 };
