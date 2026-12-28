@@ -127,29 +127,31 @@ int reversePolishNotation (std::vector<std::string> operation)
 
 
 
-struct LinkedList
+
+
+struct ListNode
 {
 
     int value;
-    LinkedList* next;
+    ListNode* next;
 
 };
 
-LinkedList* reverseLinkedList(LinkedList* node)
+ListNode* reverseLinkedList(ListNode* node)
 {
     if(node == nullptr)
     {
         return;
     }
     
-    LinkedList* pointer_A = node;
-    LinkedList* pointer_B = pointer_A->next;
+    ListNode* pointer_A = node;
+    ListNode* pointer_B = pointer_A->next;
 
     pointer_A->next = NULL;
 
     while(pointer_B != NULL)
     {
-        LinkedList* temp = pointer_B->next;
+        ListNode* temp = pointer_B->next;
         pointer_B->next = pointer_A;
         pointer_A = pointer_B;
         pointer_B = temp;
@@ -180,4 +182,194 @@ ListNode* middleNode(ListNode* head)
 
     return slowPointer;
 
+}
+
+
+bool hasCycle(ListNode* head) 
+{
+     
+    ListNode* fastPointer = head;
+    ListNode* slowPointer = head;
+
+    while(fastPointer != nullptr && fastPointer->next != nullptr)
+    {
+
+        fastPointer = fastPointer->next->next;
+
+
+        if(fastPointer == slowPointer)
+        {
+            return true;
+        }
+
+        slowPointer = slowPointer->next;
+    }
+
+    return false;
+
+
+
+}
+
+
+ListNode* mergeTwoLists(ListNode* list1, ListNode* list2)
+
+{
+
+
+    if(list1 == nullptr && list2 == nullptr)
+    {
+        return nullptr;
+    }
+
+    else if(list1 == nullptr)
+    {
+        return list2;
+    }
+
+    else if (list2 == nullptr){
+        return list1;
+    }
+
+    ListNode* merger = (list1->value <= list2->value)? list1 : list2;
+    ListNode* mergee = (list1->value > list2->value)? list1 : list2;
+
+    ListNode* head = merger;
+
+        
+
+
+
+    while(mergee != nullptr)
+     {
+
+        if(merger->next == nullptr)
+        {
+            ListNode* temp = mergee->next;
+            merger->next = mergee;
+            mergee->next = nullptr;
+            mergee = temp;
+
+        }
+        else if(merger->next->value > mergee->value)
+        {
+            ListNode* temp = mergee->next;
+            ListNode* m_next = merger->next;
+            merger->next = mergee;
+            mergee->next = m_next;
+            mergee = temp;
+        }
+
+        else{
+            merger = merger->next;
+        }
+
+     }
+
+
+     return head;
+
+
+}
+
+
+ListNode* removeNthFromEnd(ListNode* head, int n)
+{
+    ListNode* fastPointer = head;
+    ListNode* slowPointer = head;
+
+    // Move fast pointer n nodes ahead
+    for (int i = 0; i < n; i++)
+    {
+        fastPointer = fastPointer->next;
+    }
+
+    // If fast reaches nullptr, remove the head
+    if (fastPointer == nullptr)
+    {
+        ListNode* newHead = head->next;
+        delete head;
+        return newHead;
+    }
+
+    // Move both pointers until fast reaches the last node
+    while (fastPointer->next != nullptr)
+    {
+        fastPointer = fastPointer->next;
+        slowPointer = slowPointer->next;
+    }
+
+    // Remove the target node
+    ListNode* temp = slowPointer->next;
+    slowPointer->next = temp->next;
+    delete temp;
+
+    return head;
+}
+
+void reorderList(ListNode* head) {
+
+    //find the middle pointer
+
+    ListNode* middle = middleNode(head);
+    ListNode* secondHead = middle->next;;
+
+
+    //break the list
+
+    ListNode* curr = head;
+    while(curr != middle)
+    {
+        curr = curr->next;
+    }
+
+    curr->next = nullptr;
+
+    //reverse the broken List
+
+    secondHead = reverseLinkedList(secondHead);
+
+    //merge
+
+    curr = head;
+    ListNode* s_curr = secondHead;
+
+    while( s_curr != nullptr )
+    {
+        ListNode* temp = s_curr->next;
+        ListNode* temp2 = curr->next;
+        curr->next = s_curr;
+        s_curr->next = temp2;
+        s_curr = temp;
+        curr = temp2;
+    }
+
+
+
+}
+
+
+
+std::vector<int> arraySelfMultiplication(std::vector<int> nums)
+{
+    std::vector<int> answer (nums.size(), 0);
+
+    int suffix = 1;
+    int prefix = 1;
+
+    for(int i=0; i<(int)nums.size(); i++)
+    {
+        answer[i] = prefix;
+        prefix *= nums[i];
+
+    }
+
+    for(int i=(int)nums.size()-1; i>=0; i--)
+    {
+
+        answer[i] *= suffix;
+        suffix *= nums[i];
+    }
+
+    return answer;
 }
