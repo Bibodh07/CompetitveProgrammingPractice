@@ -303,3 +303,80 @@ public:
 
     }
 };
+
+
+
+int maximumSubarray(std::vector<int> nums)
+{
+    int best_maximum = nums[0]; 
+    int current_best = nums[0]; 
+
+    for(int i = 1; i< (int)nums.size(); i++)
+    {
+        current_best += nums[i];
+
+        if(current_best < nums[i])
+        {
+             current_best = nums[i];
+
+        }
+
+        best_maximum = std::max(best_maximum, current_best);
+
+
+
+    }
+
+            return best_maximum;
+}
+
+
+
+int characterReplacement(std::string s, int k) {
+
+    std::unordered_map<char, int> mp;
+    int l = 0;
+    int result = 0;
+
+    for(int r = 0; r<s.length(); r++)
+    {
+        mp[s[r]] += 1;
+        int window_length = r-l+1;
+        auto it = std::max_element(
+            mp.begin(), mp.end(),
+            [](const auto &a, const auto &b){
+                    return a.second < b.second;
+            }
+        );
+
+        int highest_frequency = it->second;
+
+        while(window_length - highest_frequency > k)
+        {
+            mp[s[l]] -= 1;
+            if(mp[s[l]] == 0)
+            {
+                mp.erase(s[l]);
+            }
+            l++;
+
+            if(mp.empty())
+            {
+                break;
+            }
+
+            it = std::max_element(
+            mp.begin(), mp.end(),
+            [](const auto &a, const auto &b){
+                    return a.second < b.second;
+            }
+            );
+            window_length = r - l +1; 
+            highest_frequency = it->second;
+
+        }
+
+        result = std::max(result, (r-l+1));
+    }
+    return result;
+}
