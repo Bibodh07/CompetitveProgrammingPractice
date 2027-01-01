@@ -108,15 +108,45 @@ int binarySearch(std::vector<int>& num, int target)
     int high = (int)num.size() - 1;
     int mid = (low + high) / 2;
 
-    while(low < high)
+    while(low <= high)
     {
         if(num[mid] < target)
         {
-            high = num[mid]-1;
+            low = mid +1;
         }
+        else if(num[mid] > target)
+        {
+            high = mid-1;
+        }
+        else{
+            return mid;
+        }
+
+        mid = (high + low) / 2;
 
     }
 
 
     return -1;
+}
+
+
+
+// Index of the smallest element (where the rotation starts)
+int findStart(const std::vector<int>& nums)
+{
+    int low = 0;
+    int high = (int)nums.size() - 1;
+
+    while (low < high)
+    {
+        int mid = low + (high - low) / 2;
+
+        if (nums[mid] > nums[high])
+            low = mid + 1;    // drop is to the right of mid
+        else
+            high = mid;       // mid itself could be the smallest
+    }
+
+    return low;
 }
